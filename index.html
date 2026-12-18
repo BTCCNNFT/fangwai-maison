@@ -1276,7 +1276,7 @@ ${list.length?'':`<p class="lede mute" style="padding:40px 0">${t('pf_none')}</p
 /* PDP */
 function curDim(d,z){const W=600,H=170,y0=40,s=W/d.w,hh=d.h*s*1.25,sw=d.d*s*0.9,x0=10;
 const L=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-const fy=y0+hh;return `<svg viewBox="0 0 ${W+sw+60} ${H+70}" fill="none" stroke="#2B2722" stroke-width="1">
+const fy=y0+hh;return `<svg viewBox="0 0 ${W+sw+60} ${fy+60}" fill="none" stroke="#2B2722" stroke-width="1">
 <rect x="${x0}" y="${y0+hh*0.32}" width="${W-20}" height="${hh*0.68}"/>
 <rect x="${x0+14}" y="${y0+hh*0.55}" width="${W-48}" height="${hh*0.3}" stroke-opacity=".55"/>
 ${[0,1,2,3].map(i=>`<rect x="${x0+24+i*((W-68)/4)}" y="${y0+hh*0.08}" width="${(W-68)/4-8}" height="${hh*0.47}" rx="6" stroke-opacity=".55"/>`).join('')}
