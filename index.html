@@ -929,7 +929,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 /* curated pdp */
 .cx-hero{position:relative;margin-top:var(--sec);display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#14120F}
 .cx-hero img{width:100%;height:min(92vh,1000px);object-fit:cover;display:block}
-.cx-hero .ov{position:absolute;left:0;right:0;bottom:0;padding:120px var(--m) 56px;background:linear-gradient(transparent,rgba(20,18,15,.72));color:#F4F1EB;display:flex;flex-direction:column;gap:14px}
+.cx-hero .ov{position:absolute;left:0;right:0;bottom:0;padding:140px var(--m) 72px;background:linear-gradient(transparent,rgba(20,18,15,.72));color:#F4F1EB;display:flex;flex-direction:column;gap:14px}
 .cx-hero .ov .cap{color:#C9827C}
 .cx-hero .ov h2{font-family:var(--en-d);font-weight:300;font-size:clamp(40px,6.4vw,96px);line-height:1.02;letter-spacing:-.01em;color:#F4F1EB;max-width:14ch}
 html.zh .cx-hero .ov h2{font-family:var(--zh-s);font-weight:200;letter-spacing:.06em;font-size:clamp(34px,5.2vw,78px)}
@@ -969,7 +969,9 @@ html.zh .cx-ch p{font-size:13.5px}
 .cx-hz3{font-family:var(--zh-s);font-weight:300;font-size:14px;letter-spacing:.24em;color:rgba(244,241,235,.7);margin-top:10px}
 .cx-le{font-style:normal;font-family:var(--en-u);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,235,.45);margin-left:8px}
 html.zh 
-html.zh .pdp .info h1.disp{font-size:clamp(22px,2.1vw,30px)!important;letter-spacing:.1em;font-weight:300}
+html.zh .pdp .info h1.cx-h1{font-family:var(--en-d)!important;letter-spacing:0!important}
+.zh2{font-family:var(--zh-s);font-weight:300;font-size:15px;letter-spacing:.24em;color:var(--grey);margin-top:-10px}
+html.zh .pdp .info h1.disp.x{font-size:clamp(22px,2.1vw,30px)!important;letter-spacing:.1em;font-weight:300}
 html.zh .pdp .info .en2{font-family:var(--en-d);font-size:clamp(20px,1.8vw,26px);font-weight:300;color:var(--ink,#2B2722);margin-top:4px}
 .band.curband .facts li{font-size:12.5px}
 .band.curband .facts li span:last-child{text-align:right;max-width:62%}
@@ -1319,7 +1321,7 @@ const others=C.filter(x=>x.category!==p.category);const ym=[];for(let i=0;i<4;i+
 const rec=S.recent.filter(x=>x!==id).slice(0,4).map(P);
 return `<div class="wrap phead"><div class="crumbs"><a href="#/">${t('home')}</a> &nbsp;/&nbsp; <a href="#/shop/${p.category}">${t('c_'+p.category)}</a></div>
 <div class="stick" id="stick" aria-hidden="true"><div class="sn"><span class="nm">${esc(nm(p))}</span><span class="pr">${money(p.price_usd)}</span></div><button class="btn" data-addstick tabindex="-1">${t('addbag')}</button></div><div class="pdp"><div class="gal${one?' one':''}">${one?'':`<div class="thumbs">${p.images.map((u,i)=>`<button class="${i?'':'on'}" data-th="${i}"><img class="${fit(u,i)}" src="${u}" alt="" loading="lazy"></button>`).join('')}</div>`}<div class="track" id="track">${slides}</div>${one?'':`<span class="counter" id="ctr">1 / ${n}</span>`}<button class="zoom" data-lb="cur" aria-label="zoom">${I.zoom}</button>${one?'':`<div class="dots">${p.images.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`}</div>
-<div class="info"><span class="cap">${t('c_'+p.category)}</span><h1 class="disp">${esc(nm(p))}</h1>${S.lang==='zh'?`<p class="en2">${esc(p.name_en)}</p>`:''}<p class="price">${money(p.price_usd)}</p><p class="wg">${I.truck}<span>${t('sv1')} · ${t('f_lead')} ${t('tbc_s')}</span></p>
+<div class="info"><span class="cap">${t('c_'+p.category)}</span>${S.lang==='zh'?`<h1 class="disp cx-h1">${esc(p.name_en)}</h1><p class="zh2">${esc(p.name_zh||nm(p))}</p>`:`<h1 class="disp">${esc(nm(p))}</h1>`}<p class="price">${money(p.price_usd)}</p><p class="wg">${I.truck}<span>${t('sv1')} · ${t('f_lead')} ${t('tbc_s')}</span></p>
 <div class="qtyrow"><div class="qty"><button data-q="-1">−</button><span id="qv">1</span><button data-q="1">+</button></div><button class="btn" data-addq="${p.id}">${t('addbag')}</button></div>
 <div class="svcs">${[[I.truck,'sv1'],[I.chat,'sv2'],[I.shield,'sv3'],[I.gift,'sv4']].map(s=>`<div>${s[0]}<span class="t">${t(s[1])}</span><small>${t('tbc')}</small></div>`).join('')}</div>
 <div class="acts"><button data-share>${I.share} ${t('share')}</button><button data-save="${p.id}" class="${S.saved[id]?'on':''}">${I.heart} <span>${t(S.saved[id]?'saved':'save')}</span></button></div>
