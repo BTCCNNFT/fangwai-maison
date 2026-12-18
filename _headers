@@ -1,0 +1,12 @@
+/jdj-t/*
+  Cache-Control: public, max-age=31536000, immutable
+/saan-t/*
+  Cache-Control: public, max-age=31536000, immutable
+/saan-l/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.mp4
+  Cache-Control: public, max-age=604800
