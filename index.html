@@ -956,6 +956,19 @@ html.zh .cx-ch h3{font-family:var(--zh-s);font-weight:300;letter-spacing:.06em}
 .cx-dim svg *{vector-effect:non-scaling-stroke}
 .cx-spec{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
 @media(max-width:900px){.cx-spec{grid-template-columns:1fr;gap:28px}}
+
+.cx-hero .ov h2.cx-ht{font-family:var(--en-d)!important;font-weight:300!important;letter-spacing:-.01em!important;font-size:clamp(40px,6.4vw,96px)!important}
+.cx-hz{font-family:var(--zh-s);font-weight:300;font-size:clamp(15px,1.3vw,19px);letter-spacing:.32em;color:rgba(244,241,235,.85)}
+.cx-hero .ov p.cx-tz{font-family:var(--zh-s);font-style:normal;font-size:13px;letter-spacing:.24em;color:rgba(244,241,235,.62)}
+.cx-k b{font-family:var(--zh-s);font-weight:300;color:var(--red);margin-left:12px;letter-spacing:.1em;font-size:13px}
+html.zh .cx-ch h3{font-family:var(--en-d)!important;letter-spacing:0!important}
+.cx-hz2{font-family:var(--zh-s);font-weight:300;font-size:15px!important;letter-spacing:.14em;color:var(--ink,#2B2722)!important;margin-top:-6px}
+html.zh .cx-ch p{font-size:13.5px}
+.cx-fz{font-size:11.5px;letter-spacing:.12em}
+.cx-st{font-family:var(--en-d)!important}
+.cx-hz3{font-family:var(--zh-s);font-weight:300;font-size:14px;letter-spacing:.24em;color:rgba(244,241,235,.7);margin-top:10px}
+.cx-le{font-style:normal;font-family:var(--en-u);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,235,.45);margin-left:8px}
+html.zh .band.curband .facts li{font-size:12.5px}
 .band.curband .facts li span:last-child{text-align:right;max-width:62%}
 .cur-note{font-size:11.5px;color:rgba(244,241,235,.45);margin-top:22px}
 @media(max-width:900px){.cx-hero{grid-template-columns:1fr}.cx-hero img:nth-child(2){display:none}.cx-hero img{height:88vh}.cx-hero .ov{padding:90px 22px 36px}
@@ -1287,11 +1300,12 @@ ${L(x0+W,y0,x0+W,fy)}${L(x0+W-6,y0,x0+W+6,y0)}${L(x0+W-6,fy,x0+W+6,fy)}</g>
 <g stroke="none" fill="#6E675E" font-family="Jost,sans-serif" font-size="12" letter-spacing="2" text-anchor="middle">
 <text x="${x0+(W-20)/2}" y="${fy+44}">${d.w} CM</text><text x="${x0+W+22}" y="${y0+hh/2}" transform="rotate(-90 ${x0+W+22} ${y0+hh/2})">${d.h} CM</text><text x="${x0+W+40+sw/2}" y="${fy+44}">${d.d} CM</text></g></svg>`}
 function curHTML(p){const c=p.curated,z=S.lang==='zh',L=(o,k)=>z?o[k+'_zh']:o[k+'_en'];
-return `<section class="cx-hero">${c.hero.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}<div class="ov"><span class="cap">${L(c,'hero_k')}</span><h2>${esc(nm(p))}</h2><p>${L(c,'tag')}</p></div></section>
-<section class="wrap">${c.chapters.map((x,i)=>`<div class="cx-ch${i%2?' r':''} reveal"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="tx"><span class="big">${x.n}</span><span class="${z?'zh1':'cap'}">${z?x.k_zh:x.k_en}</span><h3>${L(x,'h')}</h3><p>${L(x,'p')}</p></div></div>`).join('')}
-<div class="cx-row"><div class="chd"><span class="cap">${z?'三面':'Three views'}</span><span class="num">01 — 03</span></div><div class="cx-views">${c.views.map((v,i)=>`<figure><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div>
-<div class="cx-row"><div class="chd"><span class="cap">${z?'尺寸':'Proportions'}</span><span class="num">cm</span></div><div class="cx-dim reveal">${curDim(c.dims,z)}<p class="mute" style="font-size:12.5px;line-height:1.8">${z?'正面与侧面示意，单位厘米。尺寸顺序待品牌方确认。':'Front and side elevation, in centimetres. Dimension order to be confirmed by the brand.'}</p></div></div></section>
-<section class="band curband"><div class="wrap"><div class="cx-spec"><div><span class="cap" style="color:#C9827C">${z?'规格':'Specifications'}</span><h2 class="disp h2" style="margin-top:18px">${esc(nm(p))}</h2><p class="cur-note">${z?c.note_zh:c.note_en}</p></div><div><ul class="facts" style="margin-top:0">${c.specs.map(s=>`<li><span>${z?s[1]:s[0]}</span><span>${z?s[3]:s[2]}</span></li>`).join('')}</ul></div></div></div></section>`}
+const E=(o,k)=>z?`<span class="cx-en">${o[k+'_en']}</span>`:'';
+return `<section class="cx-hero">${c.hero.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}<div class="ov"><span class="cap">${z?'坐具 · Seating':'Seating'}</span><h2 class="cx-ht">${esc(p.name_en)}</h2>${z?`<span class="cx-hz">${esc(p.name_zh)}</span>`:''}<p>${c.tag_en}</p>${z?`<p class="cx-tz">${c.tag_zh}</p>`:''}</div></section>
+<section class="wrap">${c.chapters.map((x,i)=>`<div class="cx-ch${i%2?' r':''} reveal"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="tx"><span class="big">${x.n}</span><span class="cap cx-k">${x.k_en}${z?`<b>${x.k_zh}</b>`:''}</span><h3>${x.h_en}</h3>${z?`<p class="cx-hz2">${x.h_zh}</p>`:''}<p>${L(x,'p')}</p></div></div>`).join('')}
+<div class="cx-row"><div class="chd"><span class="cap">Three views${z?' · 三面':''}</span><span class="num">01 — 03</span></div><div class="cx-views">${c.views.map((v,i)=>`<figure><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${v.en}${z?`<br><span class="cx-fz">${v.zh}</span>`:''}</figcaption></figure>`).join('')}</div></div>
+<div class="cx-row"><div class="chd"><span class="cap">Proportions${z?' · 尺寸':''}</span><span class="num">cm</span></div><div class="cx-dim reveal">${curDim(c.dims,z)}<p class="mute" style="font-size:12.5px;line-height:1.8">${z?'正面与侧面示意，单位厘米。尺寸顺序待品牌方确认。':'Front and side elevation, in centimetres. Dimension order to be confirmed by the brand.'}</p></div></div></section>
+<section class="band curband"><div class="wrap"><div class="cx-spec"><div><span class="cap" style="color:#C9827C">Specifications${z?' · 规格':''}</span><h2 class="disp h2 cx-st" style="margin-top:18px">${esc(p.name_en)}</h2>${z?`<p class="cx-hz3">${esc(p.name_zh)}</p>`:''}<p class="cur-note">${z?c.note_zh:c.note_en}</p></div><div><ul class="facts" style="margin-top:0">${c.specs.map(s=>`<li><span>${z?`${s[1]} <i class="cx-le">${s[0]}</i>`:s[0]}</span><span>${z?s[3]:s[2]}</span></li>`).join('')}</ul></div></div></div></section>`}
 function pdp(id){const p=P(id);if(!p)return notFound();
 S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,40);updFav();
 const n=p.images.length,one=n===1;
