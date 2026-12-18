@@ -932,9 +932,10 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible){outline:none}
 .cur .cs img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#F6F6F4}
 .cur .cs .tx{display:flex;flex-direction:column;gap:20px;max-width:440px}
 .cur .row{margin-top:var(--sec)}
-.cur .row .hd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.cur .row .chd{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;border-bottom:1px solid var(--line);padding-bottom:14px}
 .cur .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .cur .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cur .chd .cap,.cur .chd .num{white-space:nowrap;flex:none}
 .cur figure{margin:0}
 .cur figure img{width:100%;display:block;background:#F6F6F4}
 .cur .g3 img{aspect-ratio:3/4;object-fit:cover}
@@ -1258,8 +1259,8 @@ ${list.length?'':`<p class="lede mute" style="padding:40px 0">${t('pf_none')}</p
 /* PDP */
 function curHTML(p){const c=p.curated,z=S.lang==='zh',L=(o,k)=>z?o[k+'_zh']:o[k+'_en'];
 return `<section class="cur wrap"><div class="cs"><img class="reveal" src="${c.room.img}" alt="" loading="lazy"><div class="tx reveal"><span class="cap">${L(c.room,'k')}</span><h2 class="disp h2">${L(c.room,'h')}</h2><p class="lede">${L(c.room,'p')}</p></div></div>
-<div class="row"><div class="hd"><span class="cap">${z?'三面':'Three views'}</span><span class="num">01 — 03</span></div><div class="g3">${c.views.map((v,i)=>`<figure class="reveal"><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div>
-<div class="row"><div class="hd"><span class="cap">${z?'细节':'Details'}</span><span class="num">01 — 0${c.details.length}</span></div><div class="g4">${c.details.map((v,i)=>`<figure class="reveal"><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div></section>
+<div class="row"><div class="chd"><span class="cap">${z?'三面':'Three views'}</span><span class="num">01 — 03</span></div><div class="g3">${c.views.map((v,i)=>`<figure class="reveal"><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div>
+<div class="row"><div class="chd"><span class="cap">${z?'细节':'Details'}</span><span class="num">01 — 0${c.details.length}</span></div><div class="g4">${c.details.map((v,i)=>`<figure class="reveal"><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div></section>
 <section class="band curband"><div class="wrap"><div class="split"><div class="tx"><span class="cap" style="color:#C9827C">${z?'规格':'Specifications'}</span><h2 class="disp h2">${esc(nm(p))}</h2><ul class="facts">${c.specs.map(s=>`<li><span>${z?s[1]:s[0]}</span><span>${z?s[3]:s[2]}</span></li>`).join('')}</ul><p class="cur-note">${z?c.note_zh:c.note_en}</p></div></div></div></section>`}
 function pdp(id){const p=P(id);if(!p)return notFound();
 S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,40);updFav();
