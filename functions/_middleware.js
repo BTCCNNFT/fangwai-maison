@@ -10,7 +10,15 @@ h1{font-weight:300;font-size:28px;letter-spacing:.32em;margin:0 0 14px}
 p{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.24em;color:#6B655B;margin:6px 0}
 i{display:block;width:6px;height:6px;background:#9e2b25;margin:0 auto 28px}
 </style></head><body><div><i></i><h1>FANGWAI MAISON</h1><p>方外居</p><p>COMING SOON · 敬请期待</p></div></body></html>`;
-export async function onRequest() {
+// Private preview: https://preview.fangwaihome.pages.dev (branch "preview") shows the full site, noindex.
+export async function onRequest(ctx) {
+  const host = new URL(ctx.request.url).hostname;
+  if (host.startsWith("preview.")) {
+    const r = await ctx.next();
+    const out = new Response(r.body, r);
+    out.headers.set("x-robots-tag", "noindex, nofollow");
+    return out;
+  }
   return new Response(PAGE, { status: 503, headers: {
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store",
