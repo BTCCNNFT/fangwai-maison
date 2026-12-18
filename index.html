@@ -954,6 +954,8 @@ html.zh .cx-ch h3{font-family:var(--zh-s);font-weight:300;letter-spacing:.06em}
 .cx-dim{display:grid;grid-template-columns:3fr 1fr;gap:48px;align-items:end;padding:40px 0}
 .cx-dim svg{width:100%;height:auto;display:block}
 .cx-dim svg *{vector-effect:non-scaling-stroke}
+.cx-spec{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start}
+@media(max-width:900px){.cx-spec{grid-template-columns:1fr;gap:28px}}
 .band.curband .facts li span:last-child{text-align:right;max-width:62%}
 .cur-note{font-size:11.5px;color:rgba(244,241,235,.45);margin-top:22px}
 @media(max-width:900px){.cx-hero{grid-template-columns:1fr}.cx-hero img:nth-child(2){display:none}.cx-hero img{height:88vh}.cx-hero .ov{padding:90px 22px 36px}
@@ -1289,7 +1291,7 @@ return `<section class="cx-hero">${c.hero.map(u=>`<img src="${u}" alt="" loading
 <section class="wrap">${c.chapters.map((x,i)=>`<div class="cx-ch${i%2?' r':''} reveal"><div class="im"><img src="${x.img}" alt="" loading="lazy"></div><div class="tx"><span class="big">${x.n}</span><span class="${z?'zh1':'cap'}">${z?x.k_zh:x.k_en}</span><h3>${L(x,'h')}</h3><p>${L(x,'p')}</p></div></div>`).join('')}
 <div class="cx-row"><div class="chd"><span class="cap">${z?'三面':'Three views'}</span><span class="num">01 — 03</span></div><div class="cx-views">${c.views.map((v,i)=>`<figure><img src="${v.img}" alt="" loading="lazy"><figcaption><span class="n">0${i+1}</span>${z?v.zh:v.en}</figcaption></figure>`).join('')}</div></div>
 <div class="cx-row"><div class="chd"><span class="cap">${z?'尺寸':'Proportions'}</span><span class="num">cm</span></div><div class="cx-dim reveal">${curDim(c.dims,z)}<p class="mute" style="font-size:12.5px;line-height:1.8">${z?'正面与侧面示意，单位厘米。尺寸顺序待品牌方确认。':'Front and side elevation, in centimetres. Dimension order to be confirmed by the brand.'}</p></div></div></section>
-<section class="band curband"><div class="wrap"><div class="split"><div class="tx"><span class="cap" style="color:#C9827C">${z?'规格':'Specifications'}</span><h2 class="disp h2">${esc(nm(p))}</h2><ul class="facts">${c.specs.map(s=>`<li><span>${z?s[1]:s[0]}</span><span>${z?s[3]:s[2]}</span></li>`).join('')}</ul><p class="cur-note">${z?c.note_zh:c.note_en}</p></div></div></div></section>`}
+<section class="band curband"><div class="wrap"><div class="cx-spec"><div><span class="cap" style="color:#C9827C">${z?'规格':'Specifications'}</span><h2 class="disp h2" style="margin-top:18px">${esc(nm(p))}</h2><p class="cur-note">${z?c.note_zh:c.note_en}</p></div><div><ul class="facts" style="margin-top:0">${c.specs.map(s=>`<li><span>${z?s[1]:s[0]}</span><span>${z?s[3]:s[2]}</span></li>`).join('')}</ul></div></div></div></section>`}
 function pdp(id){const p=P(id);if(!p)return notFound();
 S.recent=[id,...S.recent.filter(x=>x!==id)].slice(0,40);updFav();
 const n=p.images.length,one=n===1;
