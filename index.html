@@ -366,6 +366,8 @@ html.zh .acc summary{font-family:var(--zh-s);font-size:13px;letter-spacing:.24em
 /* drawer */
 #scrim{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:89;opacity:0;pointer-events:none;transition:opacity .4s}
 #scrim.on{opacity:1;pointer-events:auto}
+#menu{visibility:hidden;transition:opacity .5s,visibility 0s .5s}#menu.open{visibility:visible;transition:opacity .5s}
+#drawer{visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}#drawer.on{visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
 #drawer.on{transform:none}
 #drawer .dh{height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -1004,6 +1006,9 @@ ci_all:["Every piece we make, gathered in one quiet room.","方外居所造的�
 ci_furniture:["Armchairs, dining chairs, lounge chairs and stools, each with a presence of its own.","扶手椅、餐椅、休闲椅与凳，各有自己的存在感。"],
 ci_lighting:["Chests, cabinets and shelving in burl, lacquer and stone, for the things worth keeping.","瘿木、大漆与石材的柜与架，收藏值得留下的东西。"],
 ci_objects:["Sofas, daybeds and beds, low and generous, made for long evenings and deep sleep.","沙发、卧榻与床，低矮宽厚，为长夜与深眠而作。"],
+ci_lamps:["Pendants, floor lamps and table lamps in glass, paper, stone and metal, for a softer evening light.","吊灯、落地灯与台灯，玻璃、纸、石与金属，为夜晚留一盏柔光。"],
+ci_art:["Paintings, reliefs and wall pieces, chosen to sit quietly with the rooms they hang in.","画作、浮雕与墙面艺术，与所在的空间安静相处。"],
+ci_decor:["Vases, vessels, textiles and small objects that finish a room.","花器、器皿、织物与小物，为空间收尾。"],
 ci_table:["Dining tables, coffee tables, consoles and side tables, from marble to marquetry.","餐桌、茶几、玄关台与边几，从大理石到拼木。"],
 new_k:["Just arrived","新品"],new_h:["New Arrivals","新近到来"],viewall:["View all","查看全部"],
 light_k:["Chapter on material","材之章"],light_h:["Honest Materials","材之本真"],
@@ -1073,7 +1078,7 @@ cons_h:["Book a consultation","预约咨询"],cons_p:["Tell us a little about yo
 cons_type:["Project type","项目类型"],cons_t1:["A single room","单个房间"],cons_t2:["An entire residence","整座居所"],cons_t3:["A hospitality space","酒店 / 商业空间"],
 cons_loc:["City","所在城市"],cons_msg:["About the project","项目简介"],send:["Send request","提交"],
 cons_ok_h:["Thank you","谢谢您"],cons_ok_p:["Your request has been received. A design advisor will be in touch. (Demo — nothing was sent.)","我们已收到您的预约，设计顾问将与您联系。（演示——未实际发送。）"],
-int_k:["Interiors","室内设计"],int_h:["Rooms, composed with you","与您一同构筑的空间"],
+int_k:["Interiors","室内设计"],int_h:["Interior design, from one room to a whole home","室内设计，从一间房到一整个家"],
 col_k:["Collaborations","合作"],col_h:["Conversations with makers","与匠人和设计师的对话"],
 col_p:["Collaborations with designers, ateliers and artists will be announced here. Names and details are to be confirmed by the brand.","与设计师、工坊及艺术家的合作将在此发布。名称与详情待品牌方确认。"],
 col_t:["Collaboration — to be confirmed","合作项目待确认"],
@@ -1131,7 +1136,7 @@ lk4_n3:["A soft place to stretch out before sleep.","睡前舒展身体的柔软
 Object.assign(window.T,{nf_k:["Page not found","页面未找到"],nf_h:["This room is empty","这个房间空着"],nf_p:["The page you were looking for has moved, or was never here. Let us walk you somewhere quieter.","你要找的页面已经搬走，或从未在这里。带你去别处走走。"],nf_looks:["Walk through the Lookbook","逛逛空间图册"],nf_sug:["You may like","或许你会喜欢"]});
 
 Object.assign(window.T,{
-pf_l:["Price","价格"],pf_all:["All","全部"],pf_1:["Under $2,000","$2,000 以下"],pf_2:["$2,000–4,000","$2,000–4,000"],pf_3:["$4,000–7,000","$4,000–7,000"],pf_4:["$7,000+","$7,000 以上"],pf_none:["Nothing in this range yet.","这个价格区间暂时没有单品。"],
+pf_l:["Price","价格"],form_req:["Please enter your name and a valid email.","请填写姓名和有效的邮箱。"],email_bad:["Please enter a valid email.","请输入有效的邮箱。"],pf_all:["All","全部"],pf_1:["Under $2,000","$2,000 以下"],pf_2:["$2,000–4,000","$2,000–4,000"],pf_3:["$4,000–7,000","$4,000–7,000"],pf_4:["$7,000+","$7,000 以上"],pf_none:["Nothing in this range yet.","这个价格区间暂时没有单品。"],
 search:["Search","搜索"],s_ph:["Search pieces, rooms, materials","搜索单品、品类"],s_try:["Try","试试"],s_res:["{n} pieces","{n} 件单品"],s_none:["Nothing matches “{q}”. Try a category instead.","没有找到“{q}”，换个品类试试。"],
 bag_added:["Added to bag","已加入购物袋"],
 j_back:["All journal entries","全部札记"],j_body:["This article is being written and will be published once confirmed by the brand.","撰写中，待品牌方确认。"],j_pieces:["In this story","文中单品"],j_look:["See it in the Lookbook","在空间图册中查看"],
@@ -1192,8 +1197,8 @@ const CATS=['furniture','objects','lighting','table','lamps','art','decor'];
 const CIMG={furniture:'fwh-cat-furniture.webp?v=1218',lighting:'fwh-cat-lighting.webp?v=1218',objects:'fwh-cat-objects.webp?v=1218',table:'fwh-cat-table.webp?v=1218',lamps:'fwh-cat-lamps.webp?v=1218',art:'fwh-cat-art.webp?v=1218',decor:'fwh-cat-decor.webp?v=1218'};
 /* picks */
 const NEW=['fw108', 'fw107', 'fw114', 'fw101', 'fw135', 'fw116', 'fw113', 'fw134', 'fw111', 'fw117', 'fw119', 'fw104', 'fw127', 'fw109', 'fw133', 'fw139', 'fw112', 'fw118', 'fw143', 'fw138'];
-const EDIT=['fw112','fw117','fw104','fw126','fw103','fw108','fw111','fw104'];
-const LIGHT=['fw114','fw114','fw102'];
+const EDIT=['fw112','fw117','fw104','fw126','fw103','fw108','fw111','fw110'];
+const LIGHT=['fw114','fw119','fw102'];
 const SPACES=[{k:'sp_living',img:'fwh-space-living.webp?v=1218',items:[{id:'fw108',x:34,y:62,q:1},{id:'fw118',x:51,y:77,q:1},{id:'fw104',x:85,y:70,q:1},{id:'fw119',x:68,y:66,q:1}]},{k:'sp_dining',img:'fwh-space-dining.webp?v=1218',items:[{id:'fw109',x:52,y:72,q:1},{id:'fw112',x:21,y:72,q:4},{id:'fw114',x:49,y:38,q:1}]},{k:'sp_reading',img:'fwh-space-reading.webp?v=1218',items:[{id:'fw135',x:25,y:64,q:1},{id:'fw138',x:48,y:69,q:1},{id:'fw143',x:75,y:51,q:1},{id:'fw121',x:65,y:82,q:1}]},{k:'sp_entry',img:'fwh-space-entry.webp?v=1218',items:[{id:'fw120',x:41,y:68,q:1},{id:'fw107',x:81,y:70,q:1},{id:'fw119',x:61,y:80,q:1}]},{k:'sp_bedroom',img:'fwh-space-bedroom.webp?v=1218',items:[{id:'fw123',x:42,y:66,q:1},{id:'fw103',x:13,y:72,q:2},{id:'fw102',x:71,y:58,q:1},{id:'fw111',x:86,y:70,q:1}]}];
 let spI=0;
 function spTotal(s){return s.items.reduce((n,i)=>n+P(i.id).price_usd*i.q,0)}
@@ -1257,7 +1262,7 @@ function strip(){return `<div class="strip">${[[I.truck,'sv1'],[I.chat,'sv2'],[I
 /* SHOP */
 let shopN=24,shopSort='f',shopPrice='all';
 const PF={all:[0,1e9],'1':[0,2000],'2':[2000,4000],'3':[4000,7000],'4':[7000,1e9]};
-function shop(cat){cat=cat||'all';
+function shop(cat){cat=cat||'all';if(cat!=='all'&&!CATS.includes(cat))cat='all';
 let list=cat==='all'?C.slice():C.filter(p=>p.category===cat);{const r=PF[shopPrice]||PF.all;list=list.filter(p=>p.price_usd==null?r===PF.all:(p.price_usd>=r[0]&&p.price_usd<r[1]))}
 if(shopSort==='f'){const r=id=>{const i=FEAT.indexOf(id);return i<0?999:i};list.sort((a,b)=>r(a.id)-r(b.id))}
 if(shopSort==='lh')list.sort((a,b)=>(a.price_usd??1e12)-(b.price_usd??1e12));
@@ -1405,10 +1410,10 @@ return `<article class="art"><div class="pgintro"><span class="cap">${t('jr_k')}
 function journalPage(){return `<div class="pgintro"><span class="cap">${t('jr_k')}</span><h1 class="disp">${t('jr_h')}</h1></div>${journal(false)}${salon()}`}
 
 /* ROUTER */
-function route(){const h=(route.force||location.hash).replace(/^#\/?/,'');route.force=null;const [a,b]=h.split('/');
+function route(){{const lbx=document.getElementById('lb');if(lbx)lbx.classList.remove('open')}const h=(route.force||location.hash).replace(/^#\/?/,'');route.force=null;const [a,b]=h.split('/');
 let html,isHome=false;
 if(!a){html=home();isHome=true}
-else if(a==='shop'){if(route.last!==h)shopN=24;html=shop(b)}
+else if(a==='shop'){if(route.last!==h)shopN=24;{const lp=(route.last||'').split('/');if(lp[0]!=='shop'||(lp[1]||'')!==(b||''))shopPrice='all'}html=shop(b)}
 else if(a==='p')html=pdp(b);
 else if(a==='bag')html=bagPage();
 else if(a==='checkout')html=checkout();
@@ -1465,7 +1470,7 @@ const sync=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);tr.dataset.i=i;
 tr.addEventListener('scroll',()=>{cancelAnimationFrame(tr._r);tr._r=requestAnimationFrame(sync)});
 $$('[data-th]').forEach(b=>b.onclick=()=>tr.scrollTo({left:tr.clientWidth*b.dataset.th,behavior:'smooth'}));
 }
-const sf=$('#salonf');if(sf)sf.onsubmit=e=>{e.preventDefault();$('#salonok').textContent=t('thanks_sub');sf.reset()};
+const sf=$('#salonf');if(sf)sf.onsubmit=e=>{e.preventDefault();const ev=(sf.querySelector('input').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ev)){$('#salonok').textContent=t('email_bad');return}$('#salonok').textContent=t('thanks_sub');sf.reset()};
 const g=$('#gift');if(g)g.oninput=()=>S.gift=g.value;
 const cf=$('#cof');if(cf)cf.onsubmit=e=>{e.preventDefault();const b=$('#paybtn');if(b.disabled)return;b.disabled=true;b.innerHTML=`<span class="spin"></span> ${t('paying')}`;
 const order={lines:S.bag.map(l=>({...l})),total:sub(),method:S.payMethod,delivery:S.delivery,gift:S.gift};
@@ -1510,7 +1515,7 @@ if(!e.target.closest('#sppop')){const pp=$('#sppop');if(pp&&pp.classList.contain
 if(e.target.closest('[data-addspace]')){SPACES[spI].items.forEach(r=>{const l=S.bag.find(x=>x.id===r.id);l?l.q+=r.q:S.bag.push({id:r.id,q:r.q})});updBag();toast(t('sp_added'));bump();openBag();return}
 if(e.target.closest('[data-clearhist]')){S.recent=[];route.last=null;route();return}
 if(e.target.closest('[data-share]')){toast(t('link_copied'));return}
-if(e.target.closest('[data-cons]')){$('#modal .bx').innerHTML=consHTML(false);$('#modal').classList.add('open');const f=$('#consf');f.onsubmit=ev=>{ev.preventDefault();$('#modal .bx').innerHTML=consHTML(true)};return}
+if(e.target.closest('[data-cons]')){$('#modal .bx').innerHTML=consHTML(false);$('#modal').classList.add('open');const f=$('#consf');f.onsubmit=ev=>{ev.preventDefault();const ins=f.querySelectorAll('input');const nmv=(ins[0]&&ins[0].value||'').trim(),emv=(ins[1]&&ins[1].value||'').trim();if(!nmv||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emv)){toast(t('form_req'));(nmv?ins[1]:ins[0]).focus();return}$('#modal .bx').innerHTML=consHTML(true)};return}
 if(e.target.closest('[data-closecons]')||e.target.id==='modal'){$('#modal').classList.remove('open');return}
 if(e.target.closest('[data-promo]')){$('#pmsg').textContent=t('promo_bad');return}
 const del=e.target.closest('[data-del]');if(del){S.delivery=del.dataset.del;$$('[data-del]').forEach(x=>x.classList.toggle('on',x===del));return}
