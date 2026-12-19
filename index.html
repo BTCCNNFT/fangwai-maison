@@ -1451,7 +1451,7 @@ function add(id,q=1){if(P(id).price_usd==null){toast(t('tbc_enq'));setTimeout(()
 function openBag(){$('#drawer').innerHTML=drawerHTML();$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
 function closeBag(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
 let lbI=0,lbImgs=[];
-function lb(i){lbI=(i+lbImgs.length)%lbImgs.length;$('#lb img').src=lbImgs[lbI];$('#lb .ct').textContent=(lbI+1)+' / '+lbImgs.length;$('#lb').classList.add('open')}
+function lb(i){lbI=(i+lbImgs.length)%lbImgs.length;const lbm=$('#lb img');lbm.classList.remove('ph','fi');delete lbm.dataset.ph;lbm.src=lbImgs[lbI];$('#lb .ct').textContent=(lbI+1)+' / '+lbImgs.length;$('#lb').classList.add('open')}
 function bind(){
 $$('.reveal').forEach(e=>io.observe(e));
 const car=$('#car');
